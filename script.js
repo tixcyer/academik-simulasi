@@ -592,4 +592,67 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+  // =========================================================
+  // HALAMAN DAFTAR SEMUA ANIME (anime.html)
+  // =========================================================
+  if (document.body.classList.contains('anime-list-page-body')) {
+    const allAnimeGrid = document.getElementById('allAnimeGrid');
+    const totalAnimeCount = document.getElementById('totalAnimeCount');
+    const statusTabs = document.querySelectorAll('#statusFilterTabs .day-tab');
+    const searchInputAll = document.getElementById('allAnimeSearchInput');
+    const searchFormAll = document.getElementById('allAnimeSearchForm');
+    let selectedStatus = 'Semua';
+    let searchKeyword = '';
+    const renderAllAnimes = () => {
+      const list = Object.values(ANIME_DATABASE).filter((item) => {
+        const matchStatus = selectedStatus === 'Semua' || item.status === selectedStatus;
+        const matchQuery = !searchKeyword || item.fullTitle.toLowerCase().includes(searchKeyword) || item.genresTop.toLowerCase().includes(searchKeyword);
+        return matchStatus && matchQuery;
+      });
+      if (totalAnimeCount) totalAnimeCount.textContent = list.length;
+      if (list.length === 0) {
+        allAnimeGrid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:32px; color:#B0B0B0;">Anime tidak ditemukan.</div>`;
+        return;
+      }
+      allAnimeGrid.innerHTML = list.map((anime) => `
+        <a href="detail.html?anime=${anime.id}" class="anime-card" data-title="${anime.fullTitle}">
+          <div class="poster-wrap">
+            <img src="${anime.posterImg}" alt="${anime.fullTitle}" />
+            <div class="poster-overlay">
+              <span class="poster-logo-badge">${anime.fullTitle}</span>
+            </div>
+            <span class="card-play-hover"><i class="fa-solid fa-play"></i></span>
+          </div>
+          <div class="anime-card-info">
+            <h3 class="anime-title">${anime.fullTitle}</h3>
+            <div class="anime-meta">
+              <span class="rating"><i class="fa-solid fa-star"></i> ${anime.rating}</span>
+              <span class="type-badge">${anime.seasons.length} Season</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    };
+    renderAllAnimes();
+    statusTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        statusTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        selectedStatus = tab.getAttribute('data-status');
+        renderAllAnimes();
+      });
+    });
+    if (searchInputAll) {
+      searchInputAll.addEventListener('input', (e) => {
+        searchKeyword = e.target.value.trim().toLowerCase();
+        renderAllAnimes();
+      });
+    }
+    if (searchFormAll) {
+      searchFormAll.addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderAllAnimes();
+      });
+    }
+  }
 });
