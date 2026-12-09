@@ -273,6 +273,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (guestAuthButtons) guestAuthButtons.style.display = 'inline-flex';
     if (userProfileNav) userProfileNav.style.display = 'none';
   }
+  // Sinkronisasi link Watch di navbar dengan anime terakhir yang dibuka/ditonton
+  const lastWatched = JSON.parse(localStorage.getItem('aniverse_last_watched') || 'null');
+  document.querySelectorAll('.nav-watch-dynamic').forEach((link) => {
+    if (lastWatched && ANIME_DATABASE[lastWatched.animeId]) {
+      link.href = `watch.html?anime=${lastWatched.animeId}&season=${lastWatched.seasonId}&ep=${lastWatched.ep}`;
+    } else {
+      const firstId = Object.keys(ANIME_DATABASE)[0];
+      link.href = `watch.html?anime=${firstId}&season=s1&ep=1`;
+    }
+  });
   // Highlight active nav item
   const bodyCls = document.body.classList;
   document.querySelectorAll('.nav-link[data-nav]').forEach((link) => {
@@ -350,8 +360,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================
   if (bodyCls.contains('detail-page-body')) {
     const params = new URLSearchParams(window.location.search);
-    const animeKey = params.get('anime') || 'chainsaw-man';
-    const anime = ANIME_DATABASE[animeKey] || ANIME_DATABASE['chainsaw-man'];
+    const savedLast = JSON.parse(localStorage.getItem('aniverse_last_watched') || 'null');
+    const animeKey = params.get('anime') || savedLast?.animeId || Object.keys(ANIME_DATABASE)[0];
+    const anime = ANIME_DATABASE[animeKey] || ANIME_DATABASE[Object.keys(ANIME_DATABASE)[0]];
     document.title = `${anime.fullTitle} — Detail Anime | AniVerse`;
     document.getElementById('crumbTitle').textContent = anime.fullTitle;
     document.getElementById('detailMainTitle').innerHTML = `${anime.titleFirst} <span class="red-word">${anime.titleSecond}</span>`;
@@ -443,8 +454,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================
   if (bodyCls.contains('watch-page-body')) {
     const params = new URLSearchParams(window.location.search);
-    const animeKey = params.get('anime') || 'chainsaw-man';
-    const anime = ANIME_DATABASE[animeKey] || ANIME_DATABASE['chainsaw-man'];
+    const savedLast = JSON.parse(localStorage.getItem('aniverse_last_watched') || 'null');
+    const animeKey = params.get('anime') || savedLast?.animeId || Object.keys(ANIME_DATABASE)[0];
+    const anime = ANIME_DATABASE[animeKey] || ANIME_DATABASE[Object.keys(ANIME_DATABASE)[0]];
     let currentSeason = anime.seasons.find((s) => s.id === params.get('season')) || anime.seasons[0];
     let currentEp = Number(params.get('ep')) || currentSeason.startEp;
     if (currentEp < currentSeason.startEp || currentEp > currentSeason.endEp) {
@@ -513,6 +525,8 @@ document.addEventListener('DOMContentLoaded', () => {
       // Update URL cleanly without page reload
       const newUrl = `watch.html?anime=${anime.id}&season=${currentSeason.id}&ep=${currentEp}`;
       window.history.replaceState({}, '', newUrl);
+      localStorage.setItem('aniverse_last_watched', JSON.stringify({ animeId: anime.id, seasonId: currentSeason.id, ep: currentEp }));
+      document.querySelectorAll('.nav-watch-dynamic').forEach((l) => { l.href = newUrl; });
       // Record Watch History & Initial Progress if Logged In
       if (currentUser) {
         AuthStore.recordHistory(currentUser.id, anime.id, currentSeason.id, currentEp);
