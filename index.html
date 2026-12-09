@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AniVerse — Anime • More • Forever</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>AniVerse — Anime, More, Forever</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <header class="navbar" id="navbar">
@@ -16,9 +16,9 @@
       <a href="index.html" class="brand-logo" aria-label="AniVerse Home">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18.5 2L3 33H11.5L21.5 12.5L26 22H17.5L14.5 28H29L31.5 33H38.5L23.5 2H18.5Z" fill="url(#logoGrad)" />
+            <path d="M18.5 2L3 33H11.5L21.5 12.5L26 22H17.5L14.5 28H29L31.5 33H38.5L23.5 2H18.5Z" fill="url(#logoGradHome)" />
             <defs>
-              <linearGradient id="logoGrad" x1="3" y1="2" x2="38.5" y2="33" gradientUnits="userSpaceOnUse">
+              <linearGradient id="logoGradHome" x1="3" y1="2" x2="38.5" y2="33" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#FF3B30" />
                 <stop offset="1" stop-color="#B20710" />
               </linearGradient>
@@ -32,7 +32,7 @@
       </a>
       <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
         <a href="index.html" class="nav-link active">Home</a>
-        <a href="detail.html?anime=one-piece" class="nav-link">Anime</a>
+        <a href="detail.html?anime=chainsaw-man" class="nav-link">Anime</a>
         <a href="jadwal.html" class="nav-link">Jadwal</a>
         <a href="#top-rated" class="nav-link">Top Rated</a>
         <a href="#about" class="nav-link">About</a>
@@ -57,21 +57,23 @@
     </div>
   </header>
   <main>
-    <section class="hero-section" id="home">
-      <div class="hero-bg-layer" aria-hidden="true"></div>
-      <div class="hero-vignette" aria-hidden="true"></div>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-bg-layer"></div>
+      <div class="hero-vignette"></div>
       <div class="container hero-grid">
-        <div class="hero-content reveal">
+        <div class="hero-content">
           <div class="hero-eyebrow">
             <span class="eyebrow-bar"></span>
-            <span>Selamat Datang <span class="muted-white">di AniVerse</span></span>
+            <span>Nonton Anime Terbaik</span>
+            <span class="muted-white">Tanpa Batas</span>
           </div>
           <h1 class="hero-title">
-            Nikmati Dunia<br />
-            <span class="highlight-red">Anime</span> <span class="italic-white">Terbaik!</span>
+            Streaming <span class="highlight-red">Anime</span><br />
+            <span class="italic-white">Terbaik</span> Kapan Saja
           </h1>
           <p class="hero-subtitle">
-            Streaming anime dengan kualitas terbaik, koleksi terlengkap per season, dan pengalaman menonton yang luar biasa.
+            Ribuan judul anime pilihan lengkap per Season &amp; Episode dengan kualitas jernih, subtitle akurat, dan tanpa iklan mengganggu.
           </p>
           <div class="hero-buttons">
             <a href="detail.html?anime=chainsaw-man" class="btn-primary-pill">
@@ -79,38 +81,35 @@
               <span>Mulai Menonton</span>
             </a>
             <a href="#anime-populer" class="btn-secondary-pill">
-              <i class="fa-regular fa-compass"></i>
-              <span>Lihat Koleksi</span>
+              <i class="fa-solid fa-compass"></i>
+              <span>Jelajahi Katalog</span>
             </a>
           </div>
         </div>
-        <div class="hero-visual reveal">
-          <div class="hero-glow-aura" aria-hidden="true"></div>
-          <img
-            src="images/hero-luffy.jpg"
-            alt="Monkey D. Luffy - Karakter Utama Anime"
-            class="hero-character-img"
-          />
+        <div class="hero-visual">
+          <div class="hero-glow-aura"></div>
+          <img src="images/hero-luffy.jpg" alt="AniVerse Featured Anime" class="hero-character-img" onerror="this.src='https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=900&q=80'" />
         </div>
       </div>
     </section>
+    <!-- ANIME POPULER / TOP RATED -->
     <section class="popular-section" id="anime-populer">
-      <div class="container">
-        <div class="section-header reveal">
+      <div class="container" id="top-rated">
+        <div class="section-header">
           <h2 class="section-title">
             <span class="red-bar"></span>
-            <span>Anime Populer</span>
+            <span>Anime Populer &amp; Top Rated</span>
           </h2>
-          <a href="detail.html?anime=one-piece" class="view-all-link">
-            <span>Lihat Semua</span>
+          <a href="jadwal.html" class="view-all-link">
+            <span>Lihat Jadwal</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
-        <div class="anime-grid" id="animeGrid">
-          <a href="detail.html?anime=chainsaw-man" class="anime-card reveal" data-title="Chainsaw Man">
+        <div class="anime-grid">
+          <a href="detail.html?anime=chainsaw-man" class="anime-card" data-title="Chainsaw Man">
             <div class="poster-wrap">
-              <img src="images/chainsaw-man.jpg" alt="Chainsaw Man Poster" />
-              <div class="poster-overlay"><span class="poster-logo-badge csm-style">CHAINSAW MAN</span></div>
+              <img src="images/chainsaw-man.jpg" alt="Chainsaw Man" onerror="this.src='https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=500&q=80'" />
+              <div class="poster-overlay"><span class="poster-logo-badge csm-style">Chainsaw Man</span></div>
               <span class="card-play-hover"><i class="fa-solid fa-play"></i></span>
             </div>
             <div class="anime-card-info">
@@ -121,10 +120,10 @@
               </div>
             </div>
           </a>
-          <a href="detail.html?anime=one-piece" class="anime-card reveal" data-title="One Piece">
+          <a href="detail.html?anime=one-piece" class="anime-card" data-title="One Piece">
             <div class="poster-wrap">
-              <img src="images/one-piece.jpg" alt="One Piece Poster" />
-              <div class="poster-overlay"><span class="poster-logo-badge one-piece-style">ONE PIECE</span></div>
+              <img src="images/one-piece.jpg" alt="One Piece" onerror="this.src='https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=500&q=80'" />
+              <div class="poster-overlay"><span class="poster-logo-badge one-piece-style">One Piece</span></div>
               <span class="card-play-hover"><i class="fa-solid fa-play"></i></span>
             </div>
             <div class="anime-card-info">
@@ -135,51 +134,23 @@
               </div>
             </div>
           </a>
-          <a href="detail.html?anime=naruto" class="anime-card reveal" data-title="Naruto Shippuden">
+          <a href="detail.html?anime=naruto" class="anime-card" data-title="Naruto Shippuden">
             <div class="poster-wrap">
-              <img src="images/naruto.jpg" alt="Naruto Shippuden Poster" />
-              <div class="poster-overlay"><span class="poster-logo-badge naruto-style">NARUTO</span></div>
+              <img src="images/naruto.jpg" alt="Naruto Shippuden" onerror="this.src='https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=500&q=80'" />
+              <div class="poster-overlay"><span class="poster-logo-badge naruto-style">Naruto</span></div>
               <span class="card-play-hover"><i class="fa-solid fa-play"></i></span>
             </div>
             <div class="anime-card-info">
               <h3 class="anime-title">Naruto Shippuden</h3>
               <div class="anime-meta">
                 <span class="rating"><i class="fa-solid fa-star"></i> 8.8</span>
-                <span class="type-badge">TV</span>
+                <span class="type-badge">3 Season</span>
               </div>
             </div>
           </a>
-          <a href="detail.html?anime=aot" class="anime-card reveal" data-title="Attack on Titan">
+          <a href="detail.html?anime=jjk" class="anime-card" data-title="Jujutsu Kaisen">
             <div class="poster-wrap">
-              <img src="images/aot.jpg" alt="Attack on Titan Poster" />
-              <div class="poster-overlay"><span class="poster-logo-badge aot-style">Attack on Titan</span></div>
-              <span class="card-play-hover"><i class="fa-solid fa-play"></i></span>
-            </div>
-            <div class="anime-card-info">
-              <h3 class="anime-title">Attack on Titan</h3>
-              <div class="anime-meta">
-                <span class="rating"><i class="fa-solid fa-star"></i> 9.0</span>
-                <span class="type-badge">4 Season</span>
-              </div>
-            </div>
-          </a>
-          <a href="detail.html?anime=demon-slayer" class="anime-card reveal" data-title="Demon Slayer">
-            <div class="poster-wrap">
-              <img src="images/demon-slayer.jpg" alt="Demon Slayer Poster" />
-              <div class="poster-overlay"><span class="poster-logo-badge kny-style">Demon Slayer</span></div>
-              <span class="card-play-hover"><i class="fa-solid fa-play"></i></span>
-            </div>
-            <div class="anime-card-info">
-              <h3 class="anime-title">Demon Slayer</h3>
-              <div class="anime-meta">
-                <span class="rating"><i class="fa-solid fa-star"></i> 8.9</span>
-                <span class="type-badge">4 Season</span>
-              </div>
-            </div>
-          </a>
-          <a href="detail.html?anime=jjk" class="anime-card reveal" data-title="Jujutsu Kaisen">
-            <div class="poster-wrap">
-              <img src="images/jjk.jpg" alt="Jujutsu Kaisen Poster" />
+              <img src="images/jjk.jpg" alt="Jujutsu Kaisen" onerror="this.src='https://images.unsplash.com/photo-1614583225154-5fcdda07019e?auto=format&fit=crop&w=500&q=80'" />
               <div class="poster-overlay"><span class="poster-logo-badge jjk-style">Jujutsu Kaisen</span></div>
               <span class="card-play-hover"><i class="fa-solid fa-play"></i></span>
             </div>
@@ -191,105 +162,122 @@
               </div>
             </div>
           </a>
+          <a href="detail.html?anime=demon-slayer" class="anime-card" data-title="Demon Slayer">
+            <div class="poster-wrap">
+              <img src="images/demon-slayer.jpg" alt="Demon Slayer" onerror="this.src='https://images.unsplash.com/photo-1580477667995-2b94f01c9516?auto=format&fit=crop&w=500&q=80'" />
+              <div class="poster-overlay"><span class="poster-logo-badge kny-style">Demon Slayer</span></div>
+              <span class="card-play-hover"><i class="fa-solid fa-play"></i></span>
+            </div>
+            <div class="anime-card-info">
+              <h3 class="anime-title">Demon Slayer</h3>
+              <div class="anime-meta">
+                <span class="rating"><i class="fa-solid fa-star"></i> 8.9</span>
+                <span class="type-badge">4 Season</span>
+              </div>
+            </div>
+          </a>
+          <a href="detail.html?anime=aot" class="anime-card" data-title="Attack on Titan">
+            <div class="poster-wrap">
+              <img src="images/aot.jpg" alt="Attack on Titan" onerror="this.src='https://images.unsplash.com/photo-1560972550-aba3456b5564?auto=format&fit=crop&w=500&q=80'" />
+              <div class="poster-overlay"><span class="poster-logo-badge aot-style">Attack on Titan</span></div>
+              <span class="card-play-hover"><i class="fa-solid fa-play"></i></span>
+            </div>
+            <div class="anime-card-info">
+              <h3 class="anime-title">Attack on Titan</h3>
+              <div class="anime-meta">
+                <span class="rating"><i class="fa-solid fa-star"></i> 9.0</span>
+                <span class="type-badge">4 Season</span>
+              </div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
+    <!-- ABOUT SECTION -->
     <section class="about-section" id="about">
-      <div class="about-bg-artwork" aria-hidden="true">
-        <img src="images/about-bg.jpg" alt="" />
+      <div class="about-bg-artwork">
+        <img src="images/about-bg.jpg" alt="Tentang AniVerse" onerror="this.style.display='none'" />
       </div>
-      <div class="about-gradient-mask" aria-hidden="true"></div>
+      <div class="about-gradient-mask"></div>
       <div class="container about-container">
-        <div class="about-content reveal">
+        <div class="about-content">
           <h2 class="section-title">
             <span class="red-bar"></span>
             <span>Tentang AniVerse</span>
           </h2>
           <p class="about-desc">
-            <strong>AniVerse</strong> adalah platform streaming anime terbaik yang menghadirkan ribuan judul anime dari berbagai genre dan season. Dari aksi, petualangan, hingga romansa, semua bisa kamu tonton di sini!
+            AniVerse adalah platform streaming anime modern yang dirancang untuk memberikan pengalaman menonton cepat, rapi per Season &amp; Episode, dan nyaman di semua ukuran layar dari HP hingga Desktop.
           </p>
           <ul class="about-checklist">
-            <li>
-              <span class="check-badge"><i class="fa-solid fa-check"></i></span>
-              <span>Kualitas HD &amp; Update Cepat Per Season</span>
-            </li>
-            <li>
-              <span class="check-badge"><i class="fa-solid fa-check"></i></span>
-              <span>Antarmuka Modern &amp; Responsif</span>
-            </li>
-            <li>
-              <span class="check-badge"><i class="fa-solid fa-check"></i></span>
-              <span>Tonton di Semua Perangkat</span>
-            </li>
+            <li><span class="check-badge"><i class="fa-solid fa-check"></i></span> Koleksi anime populer tersusun rapi per Season &amp; Episode</li>
+            <li><span class="check-badge"><i class="fa-solid fa-check"></i></span> Pemutar video cepat langsung dari pustaka lokal maupun online</li>
+            <li><span class="check-badge"><i class="fa-solid fa-check"></i></span> Antarmuka responsif untuk HP, Tablet, dan Desktop</li>
           </ul>
-          <a href="#fitur" class="btn-learn-more">
-            <span>Pelajari Lebih Lanjut</span>
+          <a href="detail.html?anime=chainsaw-man" class="btn-learn-more">
+            <span>Tonton Sekarang</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </div>
     </section>
-    <section class="features-stats-section" id="fitur">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title plain-title">Mengapa Memilih AniVerse?</h2>
+    <!-- FEATURES & STATS -->
+    <section class="features-stats-section">
+      <div class="container features-stats-grid">
+        <div class="feature-cards-row">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-film"></i></div>
+            <h3>Kualitas HD Jernih</h3>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Lengkap Per Season</h3>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h3>Responsif Semua Layar</h3>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3>Pemutar Instan</h3>
+          </div>
         </div>
-        <div class="features-stats-grid">
-          <div class="feature-cards-row">
-            <div class="feature-box reveal">
-              <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
-              <h3>Streaming<br />Super Cepat</h3>
-            </div>
-            <div class="feature-box reveal">
-              <div class="feature-icon"><i class="fa-solid fa-film"></i></div>
-              <h3>Kualitas<br />HD 1080p</h3>
-            </div>
-            <div class="feature-box reveal">
-              <div class="feature-icon"><i class="fa-solid fa-table-cells-large"></i></div>
-              <h3>Koleksi Anime<br />Terlengkap</h3>
-            </div>
-            <div class="feature-box reveal">
-              <div class="feature-icon"><i class="fa-solid fa-laptop-mobile"></i></div>
-              <h3>Tonton di<br />Semua Perangkat</h3>
+        <div class="stats-column">
+          <div class="stat-item">
+            <div class="stat-icon-solid"><i class="fa-solid fa-tv"></i></div>
+            <div class="stat-text">
+              <span class="stat-number">1.200+</span>
+              <span class="stat-label">Judul Anime</span>
             </div>
           </div>
-          <div class="stats-column reveal" id="top-rated">
-            <div class="stat-item">
-              <div class="stat-icon-outline"><i class="fa-solid fa-play"></i></div>
-              <div class="stat-text">
-                <span class="stat-number">1M+</span>
-                <span class="stat-label">Pengguna Aktif</span>
-              </div>
+          <div class="stat-item">
+            <div class="stat-icon-solid"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-text">
+              <span class="stat-number">50K+</span>
+              <span class="stat-label">Pengguna Aktif</span>
             </div>
-            <div class="stat-item">
-              <div class="stat-icon-solid"><i class="fa-solid fa-star"></i></div>
-              <div class="stat-text">
-                <span class="stat-number">9.5/10</span>
-                <span class="stat-label">Rating Pengguna</span>
-              </div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-icon-solid"><i class="fa-solid fa-layer-group"></i></div>
-              <div class="stat-text">
-                <span class="stat-number">10K+</span>
-                <span class="stat-label">Anime Tersedia</span>
-              </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon-solid"><i class="fa-solid fa-star"></i></div>
+            <div class="stat-text">
+              <span class="stat-number">4.9/5</span>
+              <span class="stat-label">Rating Komunitas</span>
             </div>
           </div>
         </div>
       </div>
     </section>
+    <!-- CTA SECTION -->
     <section class="cta-section">
       <div class="container">
-        <div class="cta-banner reveal">
-          <img src="images/cta-bg.jpg" alt="Silhouette Samurai" class="cta-bg-img" />
-          <div class="cta-overlay" aria-hidden="true"></div>
+        <div class="cta-banner">
+          <img src="images/cta-bg.jpg" alt="Bergabung dengan AniVerse" class="cta-bg-img" onerror="this.style.display='none'" />
+          <div class="cta-overlay"></div>
           <div class="cta-content">
-            <h2 class="cta-title">Siap Menemani Petualangan Anime Kamu?</h2>
-            <p class="cta-subtitle">Bergabunglah sekarang dan nikmati pengalaman menonton terbaik!</p>
+            <h2 class="cta-title">Siap Menjelajahi Dunia Anime?</h2>
+            <p class="cta-subtitle">Daftar gratis untuk menyimpan riwayat tontonan dan daftar anime favoritmu.</p>
             <button type="button" class="btn-cta-register" id="ctaRegisterBtn">
+              <i class="fa-solid fa-user-plus"></i>
               <span>Daftar Sekarang</span>
-              <i class="fa-solid fa-arrow-right"></i>
             </button>
           </div>
         </div>
@@ -302,9 +290,9 @@
         <a href="index.html" class="brand-logo footer-brand">
           <span class="logo-mark" aria-hidden="true">
             <svg viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M18.5 2L3 33H11.5L21.5 12.5L26 22H17.5L14.5 28H29L31.5 33H38.5L23.5 2H18.5Z" fill="url(#footerLogoGrad)" />
+              <path d="M18.5 2L3 33H11.5L21.5 12.5L26 22H17.5L14.5 28H29L31.5 33H38.5L23.5 2H18.5Z" fill="url(#footerLogoHome)" />
               <defs>
-                <linearGradient id="footerLogoGrad" x1="3" y1="2" x2="38.5" y2="33" gradientUnits="userSpaceOnUse">
+                <linearGradient id="footerLogoHome" x1="3" y1="2" x2="38.5" y2="33" gradientUnits="userSpaceOnUse">
                   <stop stop-color="#FF3B30" />
                   <stop offset="1" stop-color="#B20710" />
                 </linearGradient>
@@ -316,23 +304,20 @@
             <span class="logo-tagline">Anime &bull; More &bull; Forever</span>
           </span>
         </a>
-        <nav class="footer-nav" aria-label="Navigasi Footer">
+        <nav class="footer-nav">
           <a href="index.html">Home</a>
-          <a href="detail.html?anime=one-piece">Anime</a>
+          <a href="detail.html?anime=chainsaw-man">Anime</a>
           <a href="jadwal.html">Jadwal</a>
-          <a href="#top-rated">Top Rated</a>
           <a href="#about">About</a>
-          <a href="#kontak">Kontak</a>
         </nav>
         <div class="footer-socials">
-          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
           <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
           <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 AniVerse. All rights reserved. | Made with <span class="heart-red">&hearts;</span> for Anime Lovers</p>
+        &copy; 2026 AniVerse. All rights reserved. | Made with <span class="heart-red">&hearts;</span> for Anime Lovers
       </div>
     </div>
   </footer>
@@ -344,6 +329,6 @@
       <div id="modalBody"></div>
     </div>
   </div>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

@@ -21,23 +21,8 @@ const ANIME_DATABASE = {
     posterImg: 'images/chainsaw-man.jpg',
     iconClass: 'fa-solid fa-bolt',
     seasons: [
-      {
-        id: 's1',
-        name: 'Season 1',
-        subtitle: 'Public Safety Arc',
-        startEp: 1,
-        endEp: 12,
-        // Opsional: isi link embed YouTube/Drive per episode di sini jika ingin pakai online
-        videoUrls: {}
-      },
-      {
-        id: 's2',
-        name: 'Season 2',
-        subtitle: 'Reze & Bomb Girl Arc',
-        startEp: 1,
-        endEp: 12,
-        videoUrls: {}
-      }
+      { id: 's1', name: 'Season 1', subtitle: 'Public Safety Arc', startEp: 1, endEp: 12 },
+      { id: 's2', name: 'Season 2', subtitle: 'Reze & Bomb Girl Arc', startEp: 1, endEp: 12 }
     ]
   },
   'one-piece': {
@@ -62,9 +47,9 @@ const ANIME_DATABASE = {
     posterImg: 'images/one-piece.jpg',
     iconClass: 'fa-solid fa-skull-crossbones',
     seasons: [
-      { id: 's1', name: 'Season 1 (East Blue)', subtitle: 'Awal Pelayaran', startEp: 1, endEp: 61, videoUrls: {} },
-      { id: 's2', name: 'Season 20 (Wano)', subtitle: 'Negeri Wano', startEp: 890, endEp: 1085, videoUrls: {} },
-      { id: 's3', name: 'Season 21 (Egghead)', subtitle: 'Pulau Masa Depan', startEp: 1086, endEp: 1122, videoUrls: {} }
+      { id: 's1', name: 'Season 1 (East Blue)', subtitle: 'Awal Pelayaran', startEp: 1, endEp: 61 },
+      { id: 's2', name: 'Season 20 (Wano)', subtitle: 'Negeri Wano', startEp: 890, endEp: 1085 },
+      { id: 's3', name: 'Season 21 (Egghead)', subtitle: 'Pulau Masa Depan', startEp: 1086, endEp: 1122 }
     ]
   },
   'naruto': {
@@ -89,9 +74,9 @@ const ANIME_DATABASE = {
     posterImg: 'images/naruto.jpg',
     iconClass: 'fa-solid fa-fire-flame-curved',
     seasons: [
-      { id: 's1', name: 'Season 1', subtitle: 'Penyelamatan Kazekage', startEp: 1, endEp: 32, videoUrls: {} },
-      { id: 's2', name: 'Season 8', subtitle: 'Invasi Pain', startEp: 152, endEp: 175, videoUrls: {} },
-      { id: 's3', name: 'Season 20', subtitle: 'Perang Dunia Shinobi', startEp: 459, endEp: 500, videoUrls: {} }
+      { id: 's1', name: 'Season 1', subtitle: 'Penyelamatan Kazekage', startEp: 1, endEp: 32 },
+      { id: 's2', name: 'Season 8', subtitle: 'Invasi Pain', startEp: 152, endEp: 175 },
+      { id: 's3', name: 'Season 20', subtitle: 'Perang Dunia Shinobi', startEp: 459, endEp: 500 }
     ]
   },
   'aot': {
@@ -116,10 +101,10 @@ const ANIME_DATABASE = {
     posterImg: 'images/aot.jpg',
     iconClass: 'fa-solid fa-shield-halved',
     seasons: [
-      { id: 's1', name: 'Season 1', subtitle: 'Trost & Female Titan', startEp: 1, endEp: 25, videoUrls: {} },
-      { id: 's2', name: 'Season 2', subtitle: 'Clash of the Titans', startEp: 1, endEp: 12, videoUrls: {} },
-      { id: 's3', name: 'Season 3', subtitle: 'Return to Shiganshina', startEp: 1, endEp: 22, videoUrls: {} },
-      { id: 's4', name: 'Season 4', subtitle: 'The Final Season', startEp: 1, endEp: 30, videoUrls: {} }
+      { id: 's1', name: 'Season 1', subtitle: 'Trost & Female Titan', startEp: 1, endEp: 25 },
+      { id: 's2', name: 'Season 2', subtitle: 'Clash of the Titans', startEp: 1, endEp: 12 },
+      { id: 's3', name: 'Season 3', subtitle: 'Return to Shiganshina', startEp: 1, endEp: 22 },
+      { id: 's4', name: 'Season 4', subtitle: 'The Final Season', startEp: 1, endEp: 30 }
     ]
   },
   'demon-slayer': {
@@ -144,10 +129,10 @@ const ANIME_DATABASE = {
     posterImg: 'images/demon-slayer.jpg',
     iconClass: 'fa-solid fa-khanda',
     seasons: [
-      { id: 's1', name: 'Season 1', subtitle: 'Unwavering Resolve', startEp: 1, endEp: 26, videoUrls: {} },
-      { id: 's2', name: 'Season 2', subtitle: 'Entertainment District', startEp: 1, endEp: 18, videoUrls: {} },
-      { id: 's3', name: 'Season 3', subtitle: 'Swordsmith Village', startEp: 1, endEp: 11, videoUrls: {} },
-      { id: 's4', name: 'Season 4', subtitle: 'Hashira Training', startEp: 1, endEp: 8, videoUrls: {} }
+      { id: 's1', name: 'Season 1', subtitle: 'Unwavering Resolve', startEp: 1, endEp: 26 },
+      { id: 's2', name: 'Season 2', subtitle: 'Entertainment District', startEp: 1, endEp: 18 },
+      { id: 's3', name: 'Season 3', subtitle: 'Swordsmith Village', startEp: 1, endEp: 11 },
+      { id: 's4', name: 'Season 4', subtitle: 'Hashira Training', startEp: 1, endEp: 8 }
     ]
   },
   'jjk': {
@@ -172,8 +157,8 @@ const ANIME_DATABASE = {
     posterImg: 'images/jjk.jpg',
     iconClass: 'fa-solid fa-hand-sparkles',
     seasons: [
-      { id: 's1', name: 'Season 1', subtitle: 'Kyoto Goodwill Event', startEp: 1, endEp: 24, videoUrls: {} },
-      { id: 's2', name: 'Season 2', subtitle: 'Hidden Inventory & Shibuya', startEp: 1, endEp: 23, videoUrls: {} }
+      { id: 's1', name: 'Season 1', subtitle: 'Kyoto Goodwill Event', startEp: 1, endEp: 24 },
+      { id: 's2', name: 'Season 2', subtitle: 'Hidden Inventory & Shibuya', startEp: 1, endEp: 23 }
     ]
   },
   'spy-family': {
@@ -198,8 +183,8 @@ const ANIME_DATABASE = {
     posterImg: 'images/spy-family.jpg',
     iconClass: 'fa-solid fa-user-secret',
     seasons: [
-      { id: 's1', name: 'Season 1', subtitle: 'Operation Strix', startEp: 1, endEp: 25, videoUrls: {} },
-      { id: 's2', name: 'Season 2', subtitle: 'Cruise Adventure Arc', startEp: 1, endEp: 12, videoUrls: {} }
+      { id: 's1', name: 'Season 1', subtitle: 'Operation Strix', startEp: 1, endEp: 25 },
+      { id: 's2', name: 'Season 2', subtitle: 'Cruise Adventure Arc', startEp: 1, endEp: 12 }
     ]
   }
 };
@@ -212,19 +197,6 @@ const EXTRA_SCHEDULES = [
   { id: 'spy-family', day: 'Sabtu', time: '20:00 WIB', ep: 'Season 2 - Episode 12' },
   { id: 'aot', day: 'Jumat', time: '21:00 WIB', ep: 'Season 4 - Episode 30 (Final)' }
 ];
-// Mengubah link YouTube/Drive biasa menjadi format Embed otomatis
-function convertToEmbedUrl(rawUrl) {
-  const url = rawUrl.trim();
-  const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
-  if (ytMatch) {
-    return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1`;
-  }
-  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-  if (driveMatch) {
-    return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
-  }
-  return url;
-}
 document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   const mobileToggle = document.getElementById('mobileToggle');
@@ -338,20 +310,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
-  const revealElements = document.querySelectorAll('.reveal');
-  if (revealElements.length > 0) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealElements.forEach((el) => observer.observe(el));
-  }
   // =========================================================
-  // ANIME DETAIL PAGE (HYBRID VIDEO PLAYER: MP4 + YOUTUBE/DRIVE)
+  // HALAMAN NONTON (detail.html) — BACA LANGSUNG FOLDER videos/
   // =========================================================
   if (document.body.classList.contains('detail-page-body')) {
     const params = new URLSearchParams(window.location.search);
@@ -367,7 +327,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('detailShortSynopsis').textContent = anime.shortDesc;
     document.getElementById('detailHeroBg').style.backgroundImage = `url('${anime.bannerImg}')`;
     document.getElementById('animeEmblem').innerHTML = `<i class="${anime.iconClass}"></i>`;
-    // Specs
     document.getElementById('specAltTitle').textContent = anime.fullTitle;
     document.getElementById('specSeasonsCount').textContent = `${anime.seasons.length} Season`;
     const statusEl = document.getElementById('specStatus');
@@ -387,89 +346,29 @@ document.addEventListener('DOMContentLoaded', () => {
       icon.classList.toggle('fa-chevron-down');
       icon.classList.toggle('fa-chevron-up');
     });
-    // Hybrid Video Elements
     const videoEl = document.getElementById('animeVideoPlayer');
     const sourceEl = document.getElementById('animeVideoSource');
-    const iframeEl = document.getElementById('animeIframePlayer');
-    const fallbackOverlay = document.getElementById('videoFallbackOverlay');
-    const expectedFilePathText = document.getElementById('expectedFilePathText');
     const nowPlayingLabel = document.getElementById('nowPlayingLabel');
     const playNowBtn = document.getElementById('playNowBtn');
-    const localVideoFileInput = document.getElementById('localVideoFileInput');
-    const toggleEmbedModalBtn = document.getElementById('toggleEmbedModalBtn');
-    const fallbackEmbedBtn = document.getElementById('fallbackEmbedBtn');
     videoEl.poster = anime.playerThumb;
-    // Jika file MP4 lokal belum ditaruh di folder videos/, tampilkan tombol pilih file / embed
-    videoEl.addEventListener('error', () => {
-      if (iframeEl.style.display === 'none') {
-        fallbackOverlay.style.display = 'flex';
-      }
-    });
-    sourceEl.addEventListener('error', () => {
-      if (iframeEl.style.display === 'none') {
-        fallbackOverlay.style.display = 'flex';
-      }
-    });
-        let currentSeason = anime.seasons[0];
+    let currentSeason = anime.seasons[0];
     let currentActiveEp = currentSeason.startEp;
-    // Sumber video otomatis per anime & season (dapat ditambah/diganti langsung di kode)
-    const AUTO_EPISODE_STREAMS = {
-      'chainsaw-man': {
-        's1': {
-          1: 'https://www.youtube.com/embed/v4yLeNt-kCU?autoplay=1',
-          2: 'https://www.youtube.com/embed/dFlDRhvM4L0?autoplay=1',
-          3: 'https://www.youtube.com/embed/j9sSzNmB5po?autoplay=1'
-        },
-        's2': {
-          1: 'https://www.youtube.com/embed/pv8A7eubPbo?autoplay=1'
-        }
-      },
-      'demon-slayer': {
-        's1': { 1: 'https://www.youtube.com/embed/VQGCKyvzIM4?autoplay=1' }
-      },
-      'jjk': {
-        's1': { 1: 'https://www.youtube.com/embed/4A_X-Dvl0ws?autoplay=1' }
-      },
-      'aot': {
-        's1': { 1: 'https://www.youtube.com/embed/MGRm4IzK1SQ?autoplay=1' }
-      },
-      'one-piece': {
-        's1': { 1: 'https://www.youtube.com/embed/MCb13lbVGE0?autoplay=1' }
-      },
-      'naruto': {
-        's1': { 1: 'https://www.youtube.com/embed/-G9BqkgZXRA?autoplay=1' }
-      },
-      'spy-family': {
-        's1': { 1: 'https://www.youtube.com/embed/ofXigq9aIpo?autoplay=1' }
-      }
-    };
     const loadEpisodeVideo = (autoPlay = true) => {
+      const videoPath = `videos/${anime.id}/${currentSeason.id}/ep${currentActiveEp}.mp4`;
       nowPlayingLabel.textContent = `Sedang Diputar: ${currentSeason.name} • Episode ${currentActiveEp}`;
-      const animeStreams = AUTO_EPISODE_STREAMS[anime.id]?.[currentSeason.id] || {};
-      const streamUrl = animeStreams[currentActiveEp] || Object.values(animeStreams)[0];
-      if (streamUrl) {
-        videoEl.pause();
-        videoEl.style.display = 'none';
-        iframeEl.style.display = 'block';
-        iframeEl.src = autoPlay ? streamUrl : streamUrl.replace('autoplay=1', 'autoplay=0');
-      } else {
-        iframeEl.src = '';
-        iframeEl.style.display = 'none';
-        videoEl.style.display = 'block';
-      }
+      sourceEl.src = videoPath;
+      videoEl.load();
+      videoEl.onloadedmetadata = () => {
+        if (autoPlay) {
+          videoEl.muted = false;
+          videoEl.play().catch(() => {});
+        }
+      };
     };
-    };
-    toggleEmbedModalBtn.addEventListener('click', openEmbedUrlModal);
-    fallbackEmbedBtn.addEventListener('click', openEmbedUrlModal);
     playNowBtn.addEventListener('click', () => {
       document.getElementById('playerSection').scrollIntoView({ behavior: 'smooth' });
-      if (videoEl.style.display !== 'none') {
-        videoEl.play().catch(() => {});
-      }
+      videoEl.play().catch(() => {});
     });
-    // =====================================================
-    // SEASON SELECTOR & URUTAN EPISODE TERPISAH PER SEASON
-    // =====================================================
     const seasonSelectorRow = document.getElementById('seasonSelectorRow');
     const epRow = document.getElementById('episodePillsRow');
     const episodeBlockTitle = document.getElementById('episodeBlockTitle');
@@ -503,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
           episodeSearchInput.value = '';
           renderSeasonTabs();
           renderSeasonEpisodes();
-          loadEpisodeVideo(false);
+          loadEpisodeVideo(true);
         });
       });
     };
@@ -515,7 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ? seasonEps.filter((num) => String(num).includes(kw))
         : seasonEps;
       if (filtered.length === 0) {
-        epRow.innerHTML = `<div style="color:#B0B0B0; font-size:0.84rem; padding:10px;">Episode "${kw}" tidak ditemukan di ${currentSeason.name} (tersedia Ep ${currentSeason.startEp} - ${currentSeason.endEp}).</div>`;
+        epRow.innerHTML = `<div style="color:#B0B0B0; font-size:0.84rem; padding:10px;">Episode "${kw}" tidak ditemukan di ${currentSeason.name}.</div>`;
         return;
       }
       epRow.innerHTML = filtered.map((epNum) => `
@@ -539,34 +438,14 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSeasonTabs();
     renderSeasonEpisodes();
     loadEpisodeVideo(false);
-    episodeSearchInput.addEventListener('input', (e) => {
-      renderSeasonEpisodes(e.target.value);
-    });
-    epScrollLeft.addEventListener('click', () => {
-      epRow.scrollBy({ left: -340, behavior: 'smooth' });
-    });
-    epScrollRight.addEventListener('click', () => {
-      epRow.scrollBy({ left: 340, behavior: 'smooth' });
-    });
-    // =====================================================
-    // KOLOM KOMENTAR PENONTON
-    // =====================================================
+    episodeSearchInput.addEventListener('input', (e) => renderSeasonEpisodes(e.target.value));
+    epScrollLeft.addEventListener('click', () => epRow.scrollBy({ left: -320, behavior: 'smooth' }));
+    epScrollRight.addEventListener('click', () => epRow.scrollBy({ left: 320, behavior: 'smooth' }));
+    // Komentar
     const storageKey = `aniverse_comments_${anime.id}`;
     const defaultComments = [
-      {
-        author: 'Denji_Pochita',
-        time: '8 menit lalu',
-        text: `Pemutar videonya mantap! Bisa langsung putar file MP4 lokal maupun link YouTube per episode.`,
-        likes: 19,
-        liked: false
-      },
-      {
-        author: 'Roronoa_Zoro',
-        time: '45 menit lalu',
-        text: 'Kualitas 1080p di AniVerse bening banget dan tiap season sudah dipisah rapi.',
-        likes: 14,
-        liked: false
-      }
+      { author: 'Denji_Pochita', time: '8 menit lalu', text: 'Kualitas videonya jernih dan perpindahan antar season & episode sangat cepat!', likes: 19, liked: false },
+      { author: 'Roronoa_Zoro', time: '45 menit lalu', text: 'Tampilan di HP maupun laptop rapi banget.', likes: 14, liked: false }
     ];
     let commentsData = JSON.parse(localStorage.getItem(storageKey) || 'null') || defaultComments;
     const commentsList = document.getElementById('commentsList');
@@ -611,20 +490,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const authorName = commentAuthorInput.value.trim() || 'AnimeLover';
       const bodyText = commentTextInput.value.trim();
       if (!bodyText) return;
-      commentsData.unshift({
-        author: authorName,
-        time: 'Baru saja',
-        text: bodyText,
-        likes: 1,
-        liked: true
-      });
+      commentsData.unshift({ author: authorName, time: 'Baru saja', text: bodyText, likes: 1, liked: true });
       localStorage.setItem(storageKey, JSON.stringify(commentsData));
       commentTextInput.value = '';
       renderComments();
     });
-    // =====================================================
-    // ANIME REKOMENDASI SIDEBAR
-    // =====================================================
     const recommendList = document.getElementById('recommendList');
     const otherAnimes = Object.values(ANIME_DATABASE).filter((item) => item.id !== anime.id);
     if (recommendList) {
@@ -682,7 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   // =========================================================
-  // HALAMAN JADWAL TAYANG MINGGUAN (jadwal.html)
+  // HALAMAN JADWAL (jadwal.html)
   // =========================================================
   if (document.body.classList.contains('jadwal-page-body')) {
     const scheduleGrid = document.getElementById('scheduleGrid');

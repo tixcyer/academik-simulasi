@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>AniVerse Streaming</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body class="detail-page-body">
   <header class="navbar scrolled" id="navbar">
@@ -130,32 +130,19 @@
     <section class="detail-main-workspace" id="playerSection">
       <div class="container detail-workspace-grid">
         <div class="workspace-left">
-          <!-- TOOLBAR SUMBER VIDEO (MP4 LOKAL / YOUTUBE / UPLOAD LANGSUNG) -->
+          <!-- BAR STATUS EPISODE (BERSIH TANPA UPLOAD / LINK) -->
           <div class="video-source-bar">
             <div class="source-status-text" id="nowPlayingLabel">
               Sedang Diputar: Season 1 &bull; Episode 1
             </div>
-            </div>
-          <!-- HYBRID VIDEO PLAYER CARD -->
-          <div class="video-player-card" id="videoPlayerBox">
-            <!-- Mode 1: HTML5 MP4 Video Player -->
-            <video id="animeVideoPlayer" controls playsinline poster="images/chainsaw-banner.jpg" style="width:100%; height:100%; object-fit:contain; background:#000000; display:block;">
-              <source id="animeVideoSource" src="videos/chainsaw-man-s1-ep1.mp4" type="video/mp4" />
-            </video>
-            <!-- Mode 2: Iframe Embed (YouTube / Google Drive) -->
-            <iframe
-              id="animeIframePlayer"
-              src=""
-              title="AniVerse Embed Player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-              allowfullscreen
-              style="width:100%; height:100%; border:none; display:none;">
-            </iframe>
-            <!-- Panduan jika file MP4 belum diletakkan di folder videos/ -->
-            </div>
           </div>
-          <!-- SEASON TABS + DAFTAR EPISODE TERPISAH PER SEASON -->
+          <!-- PEMUTAR VIDEO LANGSUNG DARI FOLDER videos/<anime>/<season>/ep<nomor>.mp4 -->
+          <div class="video-player-card" id="videoPlayerBox">
+            <video id="animeVideoPlayer" controls playsinline poster="images/chainsaw-banner.jpg" style="width:100%; height:100%; object-fit:contain; background:#000000; display:block;">
+              <source id="animeVideoSource" src="videos/chainsaw-man/s1/ep1.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <!-- SEASON TABS + DAFTAR EPISODE -->
           <div class="episode-list-block" id="episodeSection">
             <div class="episode-toolbar">
               <h2 class="block-heading" style="margin-bottom: 0;">
@@ -269,6 +256,6 @@
     </div>
   </div>
   <div class="toast-msg" id="toastMsg"></div>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
