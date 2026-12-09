@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Rilis Anime — AniVerse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="jadwal-page-body">
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="AniVerse Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.5 2L3 33H11.5L21.5 12.5L26 22H17.5L14.5 28H29L31.5 33H38.5L23.5 2H18.5Z" fill="url(#logoGradJadwal)" />
+            <defs>
+              <linearGradient id="logoGradJadwal" x1="3" y1="2" x2="38.5" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF3B30" />
+                <stop offset="1" stop-color="#B20710" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text-wrap">
+          <span class="logo-title">AniVerse</span>
+          <span class="logo-tagline">Anime &bull; More &bull; Forever</span>
+        </span>
+      </a>
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="detail.html?anime=one-piece" class="nav-link">Anime</a>
+        <a href="jadwal.html" class="nav-link active">Jadwal</a>
+        <a href="index.html#top-rated" class="nav-link">Top Rated</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#kontak" class="nav-link">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn-login" id="loginBtn">
+          <i class="fa-solid fa-user"></i>
+          <span>Login</span>
+        </button>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Buka Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="jadwal-main">
+    <div class="container">
+      <div class="jadwal-header">
+        <div>
+          <span class="anime-tv-pill">Simulcast Sub Indo</span>
+          <h1 class="section-title" style="margin-top: 6px; font-size: 1.9rem;">
+            <span class="red-bar"></span>
+            <span>Jadwal Rilis Anime Mingguan</span>
+          </h1>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 6px;">
+            Pantau jam tayang episode terbaru setiap hari dalam waktu Indonesia Barat (WIB).
+          </p>
+        </div>
+      </div>
+      <!-- Filter Hari -->
+      <div class="day-tabs" id="dayTabs">
+        <button type="button" class="day-tab active" data-day="Semua">Semua Hari</button>
+        <button type="button" class="day-tab" data-day="Senin">Senin</button>
+        <button type="button" class="day-tab" data-day="Selasa">Selasa</button>
+        <button type="button" class="day-tab" data-day="Rabu">Rabu</button>
+        <button type="button" class="day-tab" data-day="Kamis">Kamis</button>
+        <button type="button" class="day-tab" data-day="Jumat">Jumat</button>
+        <button type="button" class="day-tab" data-day="Sabtu">Sabtu</button>
+        <button type="button" class="day-tab" data-day="Minggu">Minggu</button>
+      </div>
+      <!-- Grid Kartu Jadwal -->
+      <div class="schedule-grid" id="scheduleGrid">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+    </div>
+  </main>
+  <footer class="footer" id="kontak">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand-logo footer-brand">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.5 2L3 33H11.5L21.5 12.5L26 22H17.5L14.5 28H29L31.5 33H38.5L23.5 2H18.5Z" fill="url(#footerLogoJadwal)" />
+              <defs>
+                <linearGradient id="footerLogoJadwal" x1="3" y1="2" x2="38.5" y2="33" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF3B30" />
+                  <stop offset="1" stop-color="#B20710" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="logo-text-wrap">
+            <span class="logo-title">AniVerse</span>
+            <span class="logo-tagline">Anime &bull; More &bull; Forever</span>
+          </span>
+        </a>
+        <p class="footer-inline-copy">&copy; 2026 AniVerse. All rights reserved. | Made with <span class="heart-red">&hearts;</span> for Anime Lovers</p>
+      </div>
+    </div>
+  </footer>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
