@@ -410,70 +410,54 @@ document.addEventListener('DOMContentLoaded', () => {
         fallbackOverlay.style.display = 'flex';
       }
     });
-    let currentSeason = anime.seasons[0];
+        let currentSeason = anime.seasons[0];
     let currentActiveEp = currentSeason.startEp;
-    const loadEpisodeVideo = (autoPlay = false) => {
-      const epLabel = `Sedang Diputar: ${currentSeason.name} • Episode ${currentActiveEp}`;
-      nowPlayingLabel.textContent = epLabel;
-      const customEmbed = currentSeason.videoUrls?.[currentActiveEp];
-      if (customEmbed) {
-        // Putar via Iframe (YouTube / Google Drive)
+    // Sumber video otomatis per anime & season (dapat ditambah/diganti langsung di kode)
+    const AUTO_EPISODE_STREAMS = {
+      'chainsaw-man': {
+        's1': {
+          1: 'https://www.youtube.com/embed/v4yLeNt-kCU?autoplay=1',
+          2: 'https://www.youtube.com/embed/dFlDRhvM4L0?autoplay=1',
+          3: 'https://www.youtube.com/embed/j9sSzNmB5po?autoplay=1'
+        },
+        's2': {
+          1: 'https://www.youtube.com/embed/pv8A7eubPbo?autoplay=1'
+        }
+      },
+      'demon-slayer': {
+        's1': { 1: 'https://www.youtube.com/embed/VQGCKyvzIM4?autoplay=1' }
+      },
+      'jjk': {
+        's1': { 1: 'https://www.youtube.com/embed/4A_X-Dvl0ws?autoplay=1' }
+      },
+      'aot': {
+        's1': { 1: 'https://www.youtube.com/embed/MGRm4IzK1SQ?autoplay=1' }
+      },
+      'one-piece': {
+        's1': { 1: 'https://www.youtube.com/embed/MCb13lbVGE0?autoplay=1' }
+      },
+      'naruto': {
+        's1': { 1: 'https://www.youtube.com/embed/-G9BqkgZXRA?autoplay=1' }
+      },
+      'spy-family': {
+        's1': { 1: 'https://www.youtube.com/embed/ofXigq9aIpo?autoplay=1' }
+      }
+    };
+    const loadEpisodeVideo = (autoPlay = true) => {
+      nowPlayingLabel.textContent = `Sedang Diputar: ${currentSeason.name} • Episode ${currentActiveEp}`;
+      const animeStreams = AUTO_EPISODE_STREAMS[anime.id]?.[currentSeason.id] || {};
+      const streamUrl = animeStreams[currentActiveEp] || Object.values(animeStreams)[0];
+      if (streamUrl) {
         videoEl.pause();
         videoEl.style.display = 'none';
-        fallbackOverlay.style.display = 'none';
         iframeEl.style.display = 'block';
-        iframeEl.src = convertToEmbedUrl(customEmbed);
+        iframeEl.src = autoPlay ? streamUrl : streamUrl.replace('autoplay=1', 'autoplay=0');
       } else {
-        // Putar via file MP4 lokal dari folder videos/
         iframeEl.src = '';
         iframeEl.style.display = 'none';
         videoEl.style.display = 'block';
-        fallbackOverlay.style.display = 'none';
-        const expectedPath = `videos/${anime.id}-${currentSeason.id}-ep${currentActiveEp}.mp4`;
-        expectedFilePathText.innerHTML = `Letakkan file <code>${expectedPath}</code> ke folder <code>videos</code>, atau pilih langsung dari komputer / tempel link YouTube.`;
-        sourceEl.src = expectedPath;
-        videoEl.load();
-        if (autoPlay) {
-          videoEl.play().catch(() => {});
-        }
       }
     };
-    // Pilih File MP4 langsung dari komputer user
-    localVideoFileInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const blobUrl = URL.createObjectURL(file);
-      iframeEl.src = '';
-      iframeEl.style.display = 'none';
-      fallbackOverlay.style.display = 'none';
-      videoEl.style.display = 'block';
-      sourceEl.src = blobUrl;
-      videoEl.load();
-      videoEl.play();
-      nowPlayingLabel.textContent = `Sedang Diputar (File Lokal): ${file.name}`;
-    });
-    // Modal Tempel Link YouTube / Google Drive
-    const openEmbedUrlModal = () => {
-      openModal(`
-        <h3 class="modal-form-title" id="modalTitle">Masukkan Link Video</h3>
-        <p class="modal-form-sub">Tempel link YouTube atau Google Drive untuk memutar <strong>${anime.fullTitle} (${currentSeason.name} - Ep ${currentActiveEp})</strong>.</p>
-        <form id="embedUrlForm">
-          <div class="modal-input-group">
-            <label for="videoUrlInput">URL Video (YouTube / Google Drive / MP4 URL)</label>
-            <input type="url" id="videoUrlInput" placeholder="https://www.youtube.com/watch?v=..." required />
-          </div>
-          <button type="submit" class="modal-submit-btn">Putar Video Sekarang</button>
-        </form>
-      `);
-      document.getElementById('embedUrlForm').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const urlVal = document.getElementById('videoUrlInput').value.trim();
-        if (!urlVal) return;
-        if (!currentSeason.videoUrls) currentSeason.videoUrls = {};
-        currentSeason.videoUrls[currentActiveEp] = urlVal;
-        closeModal();
-        loadEpisodeVideo(true);
-      });
     };
     toggleEmbedModalBtn.addEventListener('click', openEmbedUrlModal);
     fallbackEmbedBtn.addEventListener('click', openEmbedUrlModal);
