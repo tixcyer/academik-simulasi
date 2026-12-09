@@ -6,7 +6,7 @@
   <title>Register — AniVerse</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body class="register-page-body">
   <header class="navbar scrolled">
@@ -18,7 +18,13 @@
         <a href="index.html" class="nav-link">Home</a>
         <a href="anime.html" class="nav-link">Explore</a>
         <a href="jadwal.html" class="nav-link">Jadwal Anime</a>
-        <a href="watch.html" class="nav-link nav-watch-dynamic">Watch</a>
+        <div class="nav-dropdown-item" id="watchDropdownWrap">
+          <button type="button" class="nav-link nav-dropdown-trigger nav-watch-dynamic" id="watchDropdownBtn" aria-expanded="false">
+            <span>Watch</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="nav-anime-dropdown" id="watchAnimeDropdownMenu"></div>
+        </div>
       </nav>
       <div class="nav-actions">
         <a href="login.html" class="btn-outline-nav" id="topLoginRedirect">Login</a>
@@ -61,6 +67,6 @@
       </div>
     </div>
   </main>
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

@@ -283,6 +283,39 @@ document.addEventListener('DOMContentLoaded', () => {
       link.href = `watch.html?anime=${firstId}&season=s1&ep=1`;
     }
   });
+  // Render Dropdown Pilihan Anime pada menu Watch
+  const watchDropdownWrap = document.getElementById('watchDropdownWrap');
+  const watchDropdownBtn = document.getElementById('watchDropdownBtn');
+  const watchAnimeDropdownMenu = document.getElementById('watchAnimeDropdownMenu');
+  if (watchAnimeDropdownMenu) {
+    const itemsHtml = Object.values(ANIME_DATABASE).map((a) => `
+      <a href="watch.html?anime=${a.id}&season=s1&ep=1" class="nav-dd-link">
+        <img src="${a.posterImg}" alt="${a.fullTitle}" class="nav-dd-thumb" />
+        <div class="nav-dd-info">
+          <div class="nav-dd-title">${a.fullTitle}</div>
+          <div class="nav-dd-meta">
+            <span><i class="fa-solid fa-star"></i> ${a.rating}</span>
+            <span>&bull;</span>
+            <span>${a.seasons.length} Season</span>
+          </div>
+        </div>
+      </a>
+    `).join('');
+    watchAnimeDropdownMenu.innerHTML = `<div class="nav-dd-header">Pilih Anime untuk Ditonton</div>${itemsHtml}`;
+  }
+  if (watchDropdownBtn && watchDropdownWrap) {
+    watchDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = watchDropdownWrap.classList.toggle('open');
+      watchDropdownBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!watchDropdownWrap.contains(e.target)) {
+        watchDropdownWrap.classList.remove('open');
+        watchDropdownBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
   // Highlight active nav item
   const bodyCls = document.body.classList;
   document.querySelectorAll('.nav-link[data-nav]').forEach((link) => {
