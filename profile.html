@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Pengguna — AniVerse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css?v=11" />
+</head>
+<body class="profile-page-body">
+  <header class="navbar scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-text-wrap"><span class="logo-title">AniVerse</span><span class="logo-tagline">Anime &bull; More &bull; Forever</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="anime.html" class="nav-link">Explore</a>
+        <a href="jadwal.html" class="nav-link">Jadwal Anime</a>
+        <div class="nav-dropdown-item" id="watchDropdownWrap">
+          <button type="button" class="nav-link nav-dropdown-trigger nav-watch-dynamic" id="watchDropdownBtn" aria-expanded="false">
+            <span>Watch</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="nav-anime-dropdown" id="watchAnimeDropdownMenu"></div>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <div class="user-nav-profile" id="userProfileNav">
+          <a href="profile.html" class="nav-avatar-link">
+            <img src="images/chainsaw-man.jpg" alt="Avatar" id="navUserAvatar" class="nav-avatar-img" />
+            <span id="navUserName" class="nav-username-text">User</span>
+          </a>
+        </div>
+        <button type="button" class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="profile-page-main">
+    <div class="container">
+      <!-- Banner kembali ke episode yang ditonton sebelumnya jika baru Register/Login dari Watch -->
+      <div class="return-watch-banner" id="returnWatchBanner" style="display:none;">
+        <div>
+          <strong style="font-size:0.9rem;">Akun siap digunakan!</strong>
+          <p style="font-size:0.78rem; color:#D4D4DC;" id="returnWatchDesc">Lanjutkan menonton episode yang kamu buka sebelumnya.</p>
+        </div>
+        <a href="watch.html?anime=chainsaw-man" id="returnWatchBtn" class="btn-watch-now">
+          <i class="fa-solid fa-play"></i> Kembali Menonton
+        </a>
+      </div>
+      <!-- PROFILE HEADER -->
+      <section class="profile-header-card">
+        <div class="profile-identity">
+          <img src="images/chainsaw-man.jpg" alt="Foto Profil" id="profileAvatarImg" class="profile-avatar-lg" />
+          <div>
+            <h1 class="profile-name-title" id="profileUsernameDisplay">Username</h1>
+            <p class="profile-email-text" id="profileEmailDisplay">user@email.com</p>
+            <span class="profile-joined-badge" id="profileJoinedDisplay">Bergabung sejak 2026</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-watch-now" id="openEditProfileTabBtn"><i class="fa-solid fa-user-pen"></i> Edit Profil</button>
+          <button type="button" class="btn-detail-outline" id="headerLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </section>
+      <!-- TABS PROFIL -->
+      <div class="profile-tabs">
+        <button type="button" class="profile-tab-btn active" data-ptab="watchlistPanel"><i class="fa-solid fa-heart"></i> My Watchlist (<span id="favCountBadge">0</span>)</button>
+        <button type="button" class="profile-tab-btn" data-ptab="continuePanel"><i class="fa-solid fa-circle-play"></i> Continue Watching (<span id="contCountBadge">0</span>)</button>
+        <button type="button" class="profile-tab-btn" data-ptab="historyPanel"><i class="fa-solid fa-clock-rotate-left"></i> Watch History (<span id="histCountBadge">0</span>)</button>
+        <button type="button" class="profile-tab-btn" data-ptab="settingsPanel"><i class="fa-solid fa-gear"></i> Account Settings</button>
+      </div>
+      <!-- 1. MY WATCHLIST -->
+      <section class="profile-panel active" id="watchlistPanel">
+        <div class="watchlist-grid" id="profileWatchlistGrid"></div>
+      </section>
+      <!-- 2. CONTINUE WATCHING -->
+      <section class="profile-panel" id="continuePanel">
+        <div class="continue-grid" id="profileContinueGrid"></div>
+      </section>
+      <!-- 3. WATCH HISTORY -->
+      <section class="profile-panel" id="historyPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 class="block-heading" style="margin:0;"><span class="red-bar"></span><span>Riwayat Tontonan</span></h2>
+          <button type="button" class="btn-remove-fav" id="clearHistoryBtn"><i class="fa-solid fa-trash"></i> Bersihkan Riwayat</button>
+        </div>
+        <div class="history-list" id="profileHistoryList"></div>
+      </section>
+      <!-- 4. ACCOUNT SETTINGS -->
+      <section class="profile-panel" id="settingsPanel">
+        <div class="settings-card">
+          <h2 class="block-heading"><span class="red-bar"></span><span>Pengaturan Akun</span></h2>
+          <div class="auth-alert" id="settingsAlert"></div>
+          <form id="accountSettingsForm">
+            <div class="auth-form-group">
+              <label>Pilih Foto Profil Karakter</label>
+              <div class="avatar-presets" id="avatarPresetsRow"></div>
+              <label for="setAvatarUrl">Atau URL Foto Profil Kustom</label>
+              <input type="text" id="setAvatarUrl" placeholder="images/chainsaw-man.jpg" />
+            </div>
+            <div class="auth-form-group">
+              <label for="setUsername">Edit Username</label>
+              <input type="text" id="setUsername" required />
+            </div>
+            <div class="auth-form-group">
+              <label for="setEmail">Edit Email</label>
+              <input type="email" id="setEmail" required />
+            </div>
+            <div class="auth-form-group">
+              <label for="setNewPassword">Ganti Password (kosongkan jika tidak ingin mengubah)</label>
+              <input type="password" id="setNewPassword" placeholder="Password baru minimal 6 karakter" />
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <button type="submit" class="btn-watch-now"><i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan</button>
+              <button type="button" class="btn-remove-fav" id="settingsLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout dari Akun</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="toast-msg" id="toastMsg"></div>
+  <script src="script.js?v=11"></script>
+</body>
+</html>

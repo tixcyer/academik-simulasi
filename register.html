@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — AniVerse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css?v=11" />
+</head>
+<body class="register-page-body">
+  <header class="navbar scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-text-wrap"><span class="logo-title">AniVerse</span><span class="logo-tagline">Anime &bull; More &bull; Forever</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="anime.html" class="nav-link">Explore</a>
+        <a href="jadwal.html" class="nav-link">Jadwal Anime</a>
+        <div class="nav-dropdown-item" id="watchDropdownWrap">
+          <button type="button" class="nav-link nav-dropdown-trigger nav-watch-dynamic" id="watchDropdownBtn" aria-expanded="false">
+            <span>Watch</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="nav-anime-dropdown" id="watchAnimeDropdownMenu"></div>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline-nav" id="topLoginRedirect">Login</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="auth-page-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Buat Akun AniVerse</h1>
+        <p>Gratis! Simpan anime favorit dan lacak progress episode terakhirmu.</p>
+      </div>
+      <div class="auth-alert" id="registerAlert"></div>
+      <form id="registerPageForm">
+        <div class="auth-form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" placeholder="Minimal 3 karakter" minlength="3" required />
+        </div>
+        <div class="auth-form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="kamu@email.com" required />
+        </div>
+        <div class="auth-form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Minimal 6 karakter" minlength="6" required />
+        </div>
+        <div class="auth-form-group">
+          <label for="regConfirmPassword">Konfirmasi Password</label>
+          <input type="password" id="regConfirmPassword" placeholder="Ulangi password" minlength="6" required />
+        </div>
+        <button type="submit" class="auth-submit-btn">Register Sekarang</button>
+      </form>
+      <p class="auth-footer-text">
+        Sudah memiliki akun? <a href="login.html" class="auth-link" id="goToLoginLink">Login di sini</a>
+      </p>
+      <div class="security-demo-note">
+        <i class="fa-solid fa-shield-halved" style="color:#E50914;"></i>
+        <strong>Catatan Demo Frontend:</strong> Data akun dan riwayat disimpan secara terpisah per ID pengguna di <code>localStorage</code> browser sebagai simulasi demo frontend.
+      </div>
+    </div>
+  </main>
+  <script src="script.js?v=11"></script>
+</body>
+</html>

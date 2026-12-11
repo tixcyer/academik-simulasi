@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Watch Anime — AniVerse Streaming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css?v=11" />
+</head>
+<body class="watch-page-body">
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="AniVerse Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.5 2L3 33H11.5L21.5 12.5L26 22H17.5L14.5 28H29L31.5 33H38.5L23.5 2H18.5Z" fill="url(#logoGradWatch)" />
+            <defs>
+              <linearGradient id="logoGradWatch" x1="3" y1="2" x2="38.5" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF3B30" />
+                <stop offset="1" stop-color="#B20710" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text-wrap">
+          <span class="logo-title">AniVerse</span>
+          <span class="logo-tagline">Anime &bull; More &bull; Forever</span>
+        </span>
+      </a>
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="anime.html" class="nav-link">Explore</a>
+        <a href="jadwal.html" class="nav-link">Jadwal Anime</a>
+        <div class="nav-dropdown-item" id="watchDropdownWrap">
+          <button type="button" class="nav-link nav-dropdown-trigger active nav-watch-dynamic" id="watchDropdownBtn" aria-expanded="false">
+            <span>Watch</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="nav-anime-dropdown" id="watchAnimeDropdownMenu"></div>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <form class="search-box" id="globalSearchForm" role="search">
+          <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
+          <input type="text" id="globalSearchInput" placeholder="Cari anime..." aria-label="Cari anime" />
+          <button type="submit" class="search-submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="auth-nav-group" id="guestAuthButtons">
+          <a href="login.html" class="btn-outline-nav" id="navLoginLink">Login</a>
+          <a href="register.html" class="btn-login" id="navRegisterLink">Register</a>
+        </div>
+        <div class="user-nav-profile" id="userProfileNav" style="display:none;">
+          <a href="profile.html" class="nav-avatar-link" title="Profil Saya">
+            <img src="images/chainsaw-man.jpg" alt="Avatar" id="navUserAvatar" class="nav-avatar-img" />
+            <span id="navUserName" class="nav-username-text">User</span>
+          </a>
+        </div>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Buka Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="watch-main-section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>&gt;</span>
+        <a href="anime.html">Explore</a>
+        <span>&gt;</span>
+        <a href="detail.html?anime=chainsaw-man" id="watchDetailCrumb">Chainsaw Man</a>
+        <span>&gt;</span>
+        <span class="crumb-current" id="watchEpCrumb">Season 1 - Episode 1</span>
+      </nav>
+      <!-- VIDEO PLAYER DOMINAN -->
+      <div class="watch-player-wrapper">
+        <div class="watch-top-indicator">
+          <div class="ep-indicator-badge">
+            <span class="live-dot"></span>
+            <span id="playerEpIndicator">Season 1 &bull; Episode 1</span>
+          </div>
+          <span class="demo-source-badge" id="videoSourceModeBadge">
+            <i class="fa-solid fa-film"></i> Memuat Sumber Video...
+          </span>
+        </div>
+        <div class="custom-video-player" id="customVideoContainer">
+          <video id="watchVideoElement" playsinline preload="metadata" poster="images/chainsaw-banner.jpg"></video>
+          <div class="vp-subtitle-overlay" id="vpSubtitleOverlay" style="display:none;"></div>
+          <button type="button" class="vp-center-play" id="vpCenterPlayBtn" aria-label="Putar Video">
+            <i class="fa-solid fa-play"></i>
+          </button>
+          <div class="vp-controls-bar" id="vpControlsBar">
+            <div class="vp-progress-container" id="vpProgressWrap" role="slider" aria-label="Progress Video" tabindex="0">
+              <div class="vp-progress-bg">
+                <div class="vp-progress-fill" id="vpProgressFill"></div>
+              </div>
+            </div>
+            <div class="vp-controls-row">
+              <div class="vp-controls-left">
+                <button type="button" class="vp-ctrl-btn" id="vpPlayPauseBtn" title="Play / Pause"><i class="fa-solid fa-play"></i></button>
+                <button type="button" class="vp-ctrl-btn" id="vpPrevEpBtn" title="Episode Sebelumnya"><i class="fa-solid fa-backward-step"></i></button>
+                <button type="button" class="vp-ctrl-btn" id="vpNextEpBtn" title="Episode Berikutnya"><i class="fa-solid fa-forward-step"></i></button>
+                <div class="vp-volume-group">
+                  <button type="button" class="vp-ctrl-btn" id="vpMuteBtn" title="Mute / Unmute"><i class="fa-solid fa-volume-high"></i></button>
+                  <input type="range" id="vpVolumeSlider" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+                </div>
+                <span class="vp-time-display" id="vpTimeDisplay">00:00 / 00:00</span>
+              </div>
+              <div class="vp-controls-right">
+                <div class="vp-dropdown-wrap">
+                  <button type="button" class="vp-chip-btn" id="vpSubBtn" title="Subtitle">
+                    <i class="fa-solid fa-closed-captioning"></i>
+                    <span id="vpSubLabel">Sub: ID</span>
+                  </button>
+                  <div class="vp-popup-menu" id="vpSubMenu">
+                    <button type="button" class="vp-menu-item active" data-sub="id">Bahasa Indonesia</button>
+                    <button type="button" class="vp-menu-item" data-sub="en">English</button>
+                    <button type="button" class="vp-menu-item" data-sub="off">Nonaktif (Off)</button>
+                  </div>
+                </div>
+                <div class="vp-dropdown-wrap">
+                  <button type="button" class="vp-chip-btn" id="vpQualityBtn" title="Kualitas Video">
+                    <i class="fa-solid fa-gear"></i>
+                    <span id="vpQualityLabel">1080p</span>
+                  </button>
+                  <div class="vp-popup-menu" id="vpQualityMenu">
+                    <button type="button" class="vp-menu-item active" data-quality="1080p">1080p Full HD</button>
+                    <button type="button" class="vp-menu-item" data-quality="720p">720p HD</button>
+                    <button type="button" class="vp-menu-item" data-quality="480p">480p SD</button>
+                    <button type="button" class="vp-menu-item" data-quality="Auto">Auto</button>
+                  </div>
+                </div>
+                <button type="button" class="vp-ctrl-btn" id="vpFullscreenBtn" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- INFORMASI ANIME, DAFTAR EPISODE & REKOMENDASI -->
+      <div class="watch-content-grid">
+        <div class="watch-main-col">
+          <section class="watch-anime-info-card">
+            <img src="images/chainsaw-man.jpg" alt="Poster Anime" id="watchInfoPoster" class="watch-info-poster" />
+            <div class="watch-info-body">
+              <div class="watch-info-header">
+                <div>
+                  <h1 class="watch-anime-title" id="watchAnimeTitle">Chainsaw Man</h1>
+                  <div class="watch-meta-badges">
+                    <span class="meta-rating"><i class="fa-solid fa-star"></i> <strong id="watchAnimeRating">8.8</strong>/10</span>
+                    <span>&bull;</span>
+                    <span id="watchAnimeYear">2022</span>
+                    <span>&bull;</span>
+                    <span class="status-pill-badge" id="watchAnimeStatus">Ongoing</span>
+                    <span>&bull;</span>
+                    <span id="watchAnimeGenres">Action, Dark Fantasy</span>
+                  </div>
+                </div>
+                <div class="watch-action-cluster">
+                  <button type="button" class="btn-fav-action" id="watchFavoriteBtn">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Tambah Favorit</span>
+                  </button>
+                  <a href="detail.html?anime=chainsaw-man" class="btn-detail-outline" id="watchBackDetailBtn">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Detail Anime</span>
+                  </a>
+                </div>
+              </div>
+              <p class="watch-short-synopsis" id="watchAnimeSynopsis"></p>
+            </div>
+          </section>
+          <section class="watch-episodes-panel">
+            <div class="watch-ep-header">
+              <div>
+                <h2 class="block-heading" style="margin-bottom:4px;">
+                  <span class="red-bar"></span>
+                  <span id="watchSeasonTitle">Daftar Episode — Season 1</span>
+                </h2>
+                <p style="font-size:0.78rem; color:#B0B0BC;">Gratis ditonton langsung tanpa perlu login.</p>
+              </div>
+              <div class="ep-nav-buttons">
+                <button type="button" class="btn-ep-step" id="listPrevEpBtn"><i class="fa-solid fa-chevron-left"></i> Sebelumnya</button>
+                <button type="button" class="btn-ep-step primary" id="listNextEpBtn">Berikutnya <i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+            <div class="season-selector-row" id="watchSeasonTabs"></div>
+            <div class="watch-episode-cards-grid" id="watchEpisodeGrid"></div>
+          </section>
+        </div>
+        <aside class="watch-side-col">
+          <div class="side-panel">
+            <h2 class="block-heading small-heading">
+              <span class="red-bar"></span>
+              <span>Rekomendasi Anime</span>
+            </h2>
+            <div class="watch-recommend-cards" id="watchRecommendGrid"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand-logo">
+          <span class="logo-text-wrap"><span class="logo-title">AniVerse</span><span class="logo-tagline">Anime &bull; More &bull; Forever</span></span>
+        </a>
+        <p class="footer-inline-copy">&copy; 2026 AniVerse. All rights reserved. | Made with <span class="heart-red">&hearts;</span> for Anime Lovers</p>
+      </div>
+    </div>
+  </footer>
+  <!-- DIALOG LOGIN / REGISTER SAAT KLIK FAVORIT SEBAGAI GUEST -->
+  <div class="modal-backdrop" id="authRequiredModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="authReqTitle">
+      <button type="button" class="modal-close" id="closeAuthReqModal" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+      <div style="text-align:center; padding:6px 0;">
+        <div class="auth-dialog-icon"><i class="fa-solid fa-heart"></i></div>
+        <h3 class="modal-form-title" id="authReqTitle">Fitur Favorit Membutuhkan Akun</h3>
+        <p class="modal-form-sub">
+          Menonton anime di AniVerse tetap gratis tanpa akun. Masuk atau daftar sekarang untuk menyimpan daftar favorit, riwayat tontonan, dan progress episode terakhirmu.
+        </p>
+        <div class="auth-dialog-actions">
+          <a href="login.html" id="dialogLoginBtn" class="btn-watch-now" style="flex:1;"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+          <a href="register.html" id="dialogRegisterBtn" class="btn-detail-outline" style="flex:1;"><i class="fa-solid fa-user-plus"></i> Register</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-msg" id="toastMsg"></div>
+  <script src="script.js?v=11"></script>
+</body>
+</html>
