@@ -1,6 +1,4 @@
 *.bak
 *.bak_*
-videos/*.mp4
-videos/**/*.mp4
 .DS_Store
 Thumbs.db
